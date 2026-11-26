@@ -1,0 +1,205 @@
+<!-- MindSprint Final - Upgraded & Polished -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>MindSprint</title>
+<style>
+:root{--bg:#0b1120;--card:#151f32;--card-2:#1e293b;--text:#f8fafc;--muted:#94a3b8;--primary:#38bdf8;--success:#22c55e;--danger:#ef4444;--warning:#f59e0b;--fire:#fb923c;--border:rgba(255,255,255,0.1)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);min-height:100vh;display:flex;justify-content:center;align-items:center;padding:12px}
+.app{width:100%;max-width:420px;min-height:700px;background:var(--card);border:1px solid var(--border);border-radius:24px;padding:16px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 24px 50px rgba(0,0,0,.55)}
+.screen{display:none;flex-direction:column;flex:1;justify-content:space-between}.screen.active{display:flex}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+@keyframes popGreen{0%{transform:scale(1)}50%{transform:scale(1.04);box-shadow:0 0 22px rgba(34,197,94,.45)}100%{transform:scale(1)}}
+@keyframes levelPop{0%{transform:translate(-50%,-50%) scale(.6);opacity:0}20%{transform:translate(-50%,-50%) scale(1.05);opacity:1}80%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-50%) scale(.9);opacity:0}}
+@keyframes floatLogo{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.shake-anim{animation:shake .35s ease;border-color:var(--danger)!important;box-shadow:0 0 20px rgba(239,68,68,.35)}
+.correct-anim{animation:popGreen .35s ease;border-color:var(--success)!important}
+.splash-center{margin:auto;text-align:center;width:100%}
+.logo-wrap{width:96px;height:96px;margin:0 auto 14px;border-radius:28px;background:linear-gradient(145deg,#0ea5e9,#4f46e5,#7c3aed);padding:3px;box-shadow:0 14px 32px rgba(56,189,248,.35);animation:floatLogo 3s ease-in-out infinite}
+.logo-inner{width:100%;height:100%;border-radius:25px;background:radial-gradient(circle at top left,#1e293b,#0f172a);display:flex;align-items:center;justify-content:center}
+.game-title{font-size:30px;font-weight:900;letter-spacing:-.5px;background:linear-gradient(90deg,#38bdf8,#818cf8,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:6px}
+.progress-wrap{width:80%;height:12px;background:var(--bg);border-radius:999px;margin:18px auto 8px;overflow:hidden;border:1px solid var(--border)}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#38bdf8,#22c55e);transition:width .12s ease}
+.progress-text{font-size:14px;color:var(--muted);font-weight:700}
+.auth-box{margin:auto 0;display:flex;flex-direction:column;gap:12px}
+.btn{width:100%;padding:14px 16px;border:none;border-radius:14px;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn:active{transform:scale(.98)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-google{background:#fff;color:#0f172a}.btn-guest{background:var(--success);color:#052e16}
+.privacy-link{background:none;border:none;color:var(--muted);font-size:12px;text-decoration:underline;cursor:pointer;margin-top:6px}
+.top-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:10px}
+.diff-row{display:flex;gap:5px}.diff-btn{padding:6px 9px;border-radius:10px;border:1px solid var(--border);background:var(--card-2);color:var(--muted);font-size:11px;font-weight:700;cursor:pointer}
+.diff-btn.active{background:var(--primary);color:#082f49;border-color:var(--primary)}.diff-btn.locked{opacity:.6}
+.profile-pill{display:flex;align-items:center;gap:6px;background:var(--card-2);border:1px solid var(--border);padding:4px 10px 4px 5px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;color:var(--text)}
+.avatar-circle{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#38bdf8,#818cf8);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;overflow:hidden;flex-shrink:0}
+.avatar-circle img{width:100%;height:100%;object-fit:cover}
+.icon-btn{background:var(--card-2);border:1px solid var(--border);width:34px;height:34px;border-radius:10px;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text)}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
+.stat-box{background:var(--card-2);border:1px solid var(--border);border-radius:12px;padding:7px 6px;text-align:center;font-size:12px;font-weight:700}
+.streak-best-row{display:grid;grid-template-columns:1.2fr 1fr;gap:8px;margin-bottom:10px}
+.highlight-box{background:rgba(30,41,59,.85);border:1px solid var(--border);border-radius:12px;padding:7px 10px;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700}
+.highlight-box.on-fire{border-color:var(--fire);background:rgba(251,146,60,.14);color:#fed7aa}
+.timer-header{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.timer-sec{color:var(--warning);font-weight:800}
+.timer-track{width:100%;height:10px;background:var(--bg);border-radius:999px;overflow:hidden;margin-bottom:12px;border:1px solid var(--border)}
+.timer-bar{height:100%;width:100%;background:var(--warning);transition:width .2s linear}
+.question-card{background:var(--card-2);border:2px solid var(--border);border-radius:18px;padding:22px 14px;text-align:center;margin-bottom:12px;position:relative}
+.double-badge{display:inline-block;background:linear-gradient(90deg,#f97316,#ef4444);color:#fff;font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:6px;visibility:hidden}
+.double-badge.visible{visibility:visible}.question-text{font-size:32px;font-weight:800}
+.hint-msg{margin-top:6px;min-height:18px;font-size:12px;color:var(--primary);font-weight:600}
+.pause-overlay{display:none;position:absolute;inset:0;background:rgba(15,23,42,.92);border-radius:16px;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:5}
+.pause-overlay.open{display:flex}
+.options-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+.opt-btn{padding:15px 10px;border-radius:14px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:20px;font-weight:700;cursor:pointer;transition:opacity .2s ease,background .15s ease}
+.opt-btn.correct{background:var(--success);color:#052e16}.opt-btn.wrong{background:var(--danger);color:#fff}
+.bottom-actions{display:grid;grid-template-columns:1.2fr 1fr;gap:10px}
+.btn-hint{background:var(--warning);color:#1c1917}.btn-restart{background:var(--card-2);color:var(--text);border:1px solid var(--border)}
+.gameover-card{margin:auto 0;background:var(--card-2);border:1px solid var(--border);border-radius:20px;padding:24px 18px;text-align:center}
+.go-score-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.go-box{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:12px}
+.go-box span{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}.go-box strong{font-size:24px;color:var(--primary)}
+.btn-whatsapp{background:#25d366;color:#052e16;margin-bottom:10px}
+.level-popup{position:fixed;top:42%;left:50%;transform:translate(-50%,-50%);background:linear-gradient(135deg,#22c55e,#16a34a);color:#052e16;padding:16px 26px;border-radius:18px;font-size:20px;font-weight:900;z-index:90;display:none;text-align:center}
+.level-popup.show{display:block;animation:levelPop 1.4s ease forwards}
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(2,6,23,.82);justify-content:center;align-items:center;padding:16px;z-index:60}
+.modal-backdrop.open{display:flex}
+.modal-card{width:100%;max-width:360px;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:18px}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.modal-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
+.pill-toggle{background:var(--card-2);border:1px solid var(--border);color:var(--text);padding:5px 12px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer}
+.leader-list{margin-top:8px;display:flex;flex-direction:column;gap:6px;max-height:180px;overflow-y:auto}
+.leader-item{display:flex;align-items:center;gap:8px;justify-content:space-between;background:var(--bg);padding:8px 10px;border-radius:10px;font-size:13px}
+.leader-item.you{border:1px solid var(--primary);background:rgba(56,189,248,.12)}
+.leader-left{display:flex;align-items:center;gap:8px;min-width:0}
+.leader-left span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.your-rank{margin-top:8px;text-align:center;font-size:12px;font-weight:700;color:var(--primary);background:rgba(56,189,248,.1);border:1px solid var(--border);padding:7px;border-radius:10px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#020617;color:#fff;border:1px solid var(--border);padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s ease;z-index:100;white-space:nowrap}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="app">
+<section id="loadingScreen" class="screen active"><div class="splash-center"><div class="logo-wrap"><div class="logo-inner"><svg width="56" height="56" viewBox="0 0 64 64" fill="none"><path d="M12 44V20L24 34L36 20V44" stroke="#38bdf8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 16L41 31H51L43 48" stroke="#facc15" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div><div class="game-title">MindSprint</div><p style="color:var(--muted);font-size:14px;">Sharpen Your Brain Speed</p><div class="progress-wrap"><div id="progressFill" class="progress-fill"></div></div><div id="progressText" class="progress-text">0%</div></div></section>
+<section id="authScreen" class="screen"><div class="splash-center" style="margin-top:26px;"><div class="logo-wrap"><div class="logo-inner"><svg width="56" height="56" viewBox="0 0 64 64" fill="none"><path d="M12 44V20L24 34L36 20V44" stroke="#38bdf8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 16L41 31H51L43 48" stroke="#facc15" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div><div class="game-title">MindSprint</div><p style="color:var(--muted);font-size:14px;">Calculate fast, unlock levels!</p></div><div class="auth-box"><button class="btn btn-google" onclick="loginWithGoogle()">Login with Google</button><button class="btn btn-guest" onclick="loginAsGuest()">Play as Guest</button></div><div style="text-align:center;"><button class="privacy-link" onclick="openPrivacy()">Privacy Policy</button></div></section>
+<section id="gameScreen" class="screen"><div><div class="top-bar"><div class="diff-row"><button id="btnEasy" class="diff-btn active" onclick="selectDifficulty('easy')">Easy</button><button id="btnMedium" class="diff-btn locked" onclick="selectDifficulty('medium')">Med 🔒</button><button id="btnHard" class="diff-btn locked" onclick="selectDifficulty('hard')">Hard 🔒</button></div><div style="display:flex;align-items:center;gap:6px;"><button class="profile-pill" onclick="openSettings()"><span id="topAvatar" class="avatar-circle">G</span><span id="topUserName">Guest</span></button><button id="pauseBtn" class="icon-btn" onclick="togglePause()">⏸️</button><button class="icon-btn" onclick="openSettings()">⚙️</button></div></div><div class="stats-row"><div class="stat-box">Score: <span id="scoreVal">0</span></div><div class="stat-box">Lives: <span id="livesVal">❤️❤️❤️</span></div><div class="stat-box">Level: <span id="levelVal">1</span></div></div><div class="streak-best-row"><div id="streakBox" class="highlight-box"><span>🔥 Streak: <strong id="streakVal">0</strong></span><span style="font-size:11px;color:var(--muted);">3 = 2x</span></div><div class="highlight-box"><span>🏆 Best:</span><strong id="bestVal" style="color:var(--primary);">0</strong></div></div><div class="timer-header"><span>Time Left</span><span id="timerSecText" class="timer-sec">12s</span></div><div class="timer-track"><div id="timerBar" class="timer-bar"></div></div><div id="questionCard" class="question-card"><div id="doubleBadge" class="double-badge">🔥 2X DOUBLE POINTS ACTIVE!</div><div id="questionText" class="question-text">28 ÷ 2 = ?</div><div id="hintMsg" class="hint-msg"></div><div id="pauseOverlay" class="pause-overlay"><div style="font-size:20px;font-weight:800;">⏸️ Game Paused</div><p style="font-size:12px;color:var(--muted);">Timer is paused safely.</p><button class="btn btn-guest" style="width:auto;padding:10px 20px;" onclick="togglePause()">▶ Resume</button></div></div><div id="optionsGrid" class="options-grid"></div></div><div class="bottom-actions"><button id="hintBtn" class="btn btn-hint" onclick="useHint()">💡 Hint (<span id="hintCount">3</span>)</button><button class="btn btn-restart" onclick="restartGame()">🔄 Restart</button></div></section>
+<section id="gameOverScreen" class="screen"><div class="gameover-card"><div style="font-size:42px;">🏁</div><h2 style="font-size:26px;font-weight:800;">Game Over!</h2><p style="color:var(--muted);font-size:13px;margin-top:4px;">Great game!</p><div class="go-score-grid"><div class="go-box"><span>Your Score</span><strong id="goFinalScore">0</strong></div><div class="go-box"><span>🏆 Best Score</span><strong id="goBestScore" style="color:var(--success);">0</strong></div></div><button class="btn btn-whatsapp" onclick="shareOnWhatsApp()">📲 Share Score on WhatsApp</button><button class="btn btn-guest" style="margin-bottom:10px;" onclick="playAgainFromGameOver()">▶️ Play Again</button><button class="btn btn-restart" onclick="goHomeFromGameOver()">🏠 Home</button></div></section>
+</div>
+<div id="levelUpPopup" class="level-popup">🎉 Level 2 Unlocked!</div>
+<div id="settingsModal" class="modal-backdrop"><div class="modal-card"><div class="modal-header"><h3>⚙️ Settings</h3><button class="pill-toggle" onclick="closeSettings()">✕</button></div><div class="modal-row"><div style="display:flex;align-items:center;gap:10px;"><div id="modalAvatar" class="avatar-circle" style="width:34px;height:34px;font-size:15px;">G</div><div><div id="modalUserName" style="font-weight:700;">Guest</div><div id="modalUserSub" style="font-size:11px;color:var(--muted);">Guest Player</div></div></div><button class="pill-toggle" onclick="switchAccount()">Switch</button></div><div class="modal-row"><span>🔊 Sound</span><button id="soundToggleBtn" class="pill-toggle" onclick="toggleSound()">ON</button></div><div class="modal-row"><span>📳 Vibration</span><button id="vibToggleBtn" class="pill-toggle" onclick="toggleVibration()">ON</button></div><div class="modal-row"><span>📄 Legal</span><button class="pill-toggle" onclick="openPrivacy()">Privacy Policy</button></div><div style="margin-top:12px;font-size:13px;font-weight:700;">🏆 Leaderboard</div><div id="leaderboardList" class="leader-list"></div><div id="yourRankBox" class="your-rank" style="display:none"></div></div></div>
+<div id="dailyModal" class="modal-backdrop"><div class="modal-card" style="text-align:center;"><div style="font-size:44px;margin-bottom:8px;">🎁</div><h3 style="font-size:20px;margin-bottom:6px;">Daily Login Bonus!</h3><p style="color:var(--muted);font-size:13px;margin-bottom:16px;">You got <strong>+50 Bonus Points</strong> for opening today!</p><button class="btn btn-guest" onclick="claimDailyBonus()">Claim +50 Points</button></div></div>
+<div id="privacyModal" class="modal-backdrop"><div class="modal-card"><div class="modal-header"><h3>Privacy Policy</h3><button class="pill-toggle" onclick="closePrivacy()">✕</button></div><div style="font-size:12px;color:var(--muted);line-height:1.55;max-height:260px;overflow-y:auto;"><p><strong>MindSprint</strong> respects your privacy.</p><p>1. Guest mode: score stored locally on device.</p><p>2. Google Sign-In: only name &amp; photo used for leaderboard.</p><p>3. No device permissions changed by this game.</p></div></div></div>
+<div id="toast" class="toast"></div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,doc,setDoc,getDoc,getDocs,collection,query,orderBy,limit} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyB2oiooRfS29cBTIJLUeFmRxr4plx8Iv4w",authDomain:"mindsprint-50dfc.firebaseapp.com",projectId:"mindsprint-50dfc",storageBucket:"mindsprint-50dfc.firebasestorage.app",messagingSenderId:"154017287860",appId:"1:154017287860:web:8792c77a16b320349a11e1",measurementId:"G-CQ3W219KHB"};
+const isConfigured=Boolean(firebaseConfig.apiKey&&firebaseConfig.projectId);let auth=null,db=null;
+if(isConfigured){const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);}
+function isWebOriginSupportedForPopup(){const p=window.location.protocol;return p==="https:"||p==="http:";}
+window.firebaseBridge={isConfigured,isWebOriginSupportedForPopup,
+async signInGoogle(){if(!isConfigured)throw new Error("NOT_CONFIGURED");if(!isWebOriginSupportedForPopup())throw new Error("WEBVIEW_UNSUPPORTED_ORIGIN");const pr=new GoogleAuthProvider();const r=await signInWithPopup(auth,pr);return r.user;},
+async saveCloudScore(uid,name,score,maxL,photo){if(!isConfigured||!uid)return;const ref=doc(db,"leaderboard",uid);const ex=await getDoc(ref);const prev=ex.exists()?(ex.data().score||0):0;const fin=Math.max(prev,score);await setDoc(ref,{uid,name,photo:photo||"",score:fin,maxUnlockedLevel:Math.max(ex.exists()?(ex.data().maxUnlockedLevel||1):1,maxL||1),updatedAt:Date.now()},{merge:true});return fin;},
+async getCloudBest(uid){if(!isConfigured||!uid)return 0;const s=await getDoc(doc(db,"leaderboard",uid));return s.exists()?(s.data().score||0):0;},
+async fetchCloudLeaderboard(){if(!isConfigured)return null;const q=query(collection(db,"leaderboard"),orderBy("score","desc"),limit(10));const s=await getDocs(q);return s.docs.map(d=>d.data());},
+async logout(){if(isConfigured&&auth)await signOut(auth);}};
+</script>
+
+<script>
+function safeRead(k,f){try{const v=localStorage.getItem(k);return v!==null?v:f;}catch(_){return f;}}
+function safeWrite(k,v){try{localStorage.setItem(k,String(v));}catch(_){}}
+function getUserSuffix(u){return (u&&u.type==='Google'&&u.uid)?('google_'+u.uid):'guest';}
+function getBestKeyForUser(u){return 'ms_best_'+getUserSuffix(u);}
+function getLevelKeyForUser(u){return 'ms_max_level_'+getUserSuffix(u);}
+function loadBestForUser(u){const key=getBestKeyForUser(u);return Number(safeRead(key,safeRead('ms_best',0)))||0;}
+function saveBestForUser(u,score){safeWrite(getBestKeyForUser(u),String(score));safeWrite('ms_best',String(score));}
+function loadLevelForUser(u){return Number(safeRead(getLevelKeyForUser(u),safeRead('ms_max_level',1)))||1;}
+function saveLevelForUser(u,lvl){safeWrite(getLevelKeyForUser(u),String(lvl));safeWrite('ms_max_level',String(lvl));}
+function isSafePhoto(u){if(typeof u!=='string'||!u.trim())return false;try{const p=new URL(u);return p.protocol==='https:'||p.protocol==='http:';}catch(_){return false;}}
+function setAvatar(el,user){const l=String((user&&user.name)||'G').trim().charAt(0).toUpperCase()||'G';el.textContent='';if(user&&isSafePhoto(user.photo)){const img=document.createElement('img');img.src=user.photo;img.alt=l;img.referrerPolicy='no-referrer';img.onerror=()=>{el.textContent=l;};el.appendChild(img);}else{el.textContent=l;}}
+const parsedProfile=(()=>{try{const p=JSON.parse(safeRead('ms_profile','null'));if(p&&typeof p==='object')return{uid:typeof p.uid==='string'?p.uid:'',name:typeof p.name==='string'&&p.name.trim()?p.name.trim():'Guest',type:p.type==='Google'?'Google':'Guest',photo:typeof p.photo==='string'?p.photo:''};}catch(_){}return{uid:'',name:'Guest',type:'Guest',photo:''};})();
+function getDifficultyTime(d){if(d==='hard')return 8;if(d==='medium')return 10;return 12;}
+const state={user:parsedProfile,soundOn:safeRead('ms_sound','on')!=='off',vibOn:safeRead('ms_vib','on')!=='off',bestScore:loadBestForUser(parsedProfile),maxUnlockedLevel:loadLevelForUser(parsedProfile),difficulty:'easy',score:0,lives:3,level:1,streak:0,hints:3,currentAnswer:null,totalSeconds:12,secondsLeft:12,timerId:null,isLockedRound:false,isPaused:false,bestCelebratedThisRun:false,dailyPending:false,wasPlayingBeforeSettings:false};
+let audioCtx=null;function getAudioCtx(){if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx;}
+let audioUnlocked=false;function unlockAudio(){if(audioUnlocked)return;try{const c=getAudioCtx();const o=c.createOscillator();const g=c.createGain();g.gain.value=.001;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.01);audioUnlocked=true;}catch(e){}}
+document.addEventListener('click',unlockAudio);document.addEventListener('touchstart',unlockAudio);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){clearInterval(state.timerId);}else if(document.getElementById('gameScreen').classList.contains('active')&&!state.isLockedRound&&!state.isPaused&&state.lives>0&&!document.getElementById('settingsModal').classList.contains('open')&&!state.dailyPending){startTimer();}});
+function playRightSound(){if(!state.soundOn)return;try{const ctx=getAudioCtx();const n=ctx.currentTime;const o=ctx.createOscillator();const g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(660,n);o.frequency.exponentialRampToValueAtTime(990,n+.06);g.gain.setValueAtTime(.2,n);g.gain.exponentialRampToValueAtTime(.001,n+.07);o.connect(g);o.connect(ctx.destination);o.start(n);o.stop(n+.075);const d=ctx.createOscillator();const dg=ctx.createGain();d.type='triangle';d.frequency.setValueAtTime(1318.5,n+.065);dg.gain.setValueAtTime(.24,n+.065);dg.gain.exponentialRampToValueAtTime(.001,n+.28);d.connect(dg);dg.connect(ctx.destination);d.start(n+.065);d.stop(n+.29);}catch(_){}}
+function playWrongSound(){if(!state.soundOn)return;try{const ctx=getAudioCtx();const n=ctx.currentTime;const o=ctx.createOscillator();const f=ctx.createBiquadFilter();const g=ctx.createGain();o.type='sawtooth';o.frequency.setValueAtTime(145,n);o.frequency.linearRampToValueAtTime(62,n+.28);f.type='lowpass';f.frequency.setValueAtTime(520,n);f.frequency.linearRampToValueAtTime(180,n+.28);g.gain.setValueAtTime(.28,n);g.gain.exponentialRampToValueAtTime(.001,n+.29);o.connect(f);f.connect(g);g.connect(ctx.destination);o.start(n);o.stop(n+.3);const len=Math.floor(ctx.sampleRate*.12);const buf=ctx.createBuffer(1,len,ctx.sampleRate);const ch=buf.getChannelData(0);for(let i=0;i<len;i++)ch[i]=(Math.random()*2-1)*(1-i/len);const src=ctx.createBufferSource();src.buffer=buf;const nGain=ctx.createGain();nGain.gain.setValueAtTime(.22,n);nGain.gain.exponentialRampToValueAtTime(.001,n+.12);src.connect(nGain);nGain.connect(ctx.destination);src.start(n);}catch(_){}}
+function vibrateDevice(ms=180){if(!state.vibOn)return;if(navigator.vibrate)navigator.vibrate(ms);}
+let toastTimer=null;
+function showToast(m){const el=document.getElementById('toast');el.textContent=m;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400);}
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+function runLoading(){let p=0;const f=document.getElementById('progressFill'),t=document.getElementById('progressText');const iv=setInterval(()=>{p+=10;if(p>100)p=100;f.style.width=p+'%';t.textContent=p+'%';if(p===100){clearInterval(iv);setTimeout(()=>showScreen('authScreen'),220);}},95);}
+function renderProfileUI(){setAvatar(document.getElementById('topAvatar'),state.user);setAvatar(document.getElementById('modalAvatar'),state.user);document.getElementById('topUserName').textContent=(state.user.name||'Guest').split(' ')[0]||'Guest';document.getElementById('modalUserName').textContent=state.user.name||'Guest';document.getElementById('modalUserSub').textContent=state.user.type==='Google'?'Google Account':'Guest Player';}
+async function syncCloudBestForUser(){if(state.user.uid&&window.firebaseBridge&&window.firebaseBridge.isConfigured){try{const c=await window.firebaseBridge.getCloudBest(state.user.uid);if(c>state.bestScore){state.bestScore=c;saveBestForUser(state.user,state.bestScore);updateStats();}}catch(_){}}}
+async function loginWithGoogle(){
+  if(window.AndroidLogin&&window.AndroidLogin.signIn){window.AndroidLogin.signIn();return;}
+  try{
+    if(!window.firebaseBridge||!window.firebaseBridge.isConfigured)throw new Error("NOT_CONFIGURED");
+    if(!window.firebaseBridge.isWebOriginSupportedForPopup()){showToast('Play Store App e Google Login er jonno Native Login lagbe. Guest diye khelo!');return;}
+    const u=await window.firebaseBridge.signInGoogle();
+    onGoogleLoginSuccess(u.uid,u.displayName||'Google Player',u.photoURL||'');
+  }catch(e){showToast(e&&e.message?`Login failed: ${e.message}`:'Google login failed!');}
+}
+function onGoogleLoginSuccess(uid,name,photo){state.user={uid,name,type:'Google',photo};state.bestScore=loadBestForUser(state.user);state.maxUnlockedLevel=loadLevelForUser(state.user);safeWrite('ms_profile',JSON.stringify(state.user));renderProfileUI();updateStats();updateDifficultyUI();syncCloudBestForUser().then(()=>{showToast(`Welcome, ${name}!`);startGameAfterLogin();});}
+function onAndroidGoogleLogin(uid,name,photo){onGoogleLoginSuccess(uid,name,photo||'');}
+function loginAsGuest(){state.user={uid:'',name:'Guest',type:'Guest',photo:''};state.bestScore=loadBestForUser(state.user);state.maxUnlockedLevel=loadLevelForUser(state.user);safeWrite('ms_profile',JSON.stringify(state.user));renderProfileUI();updateStats();updateDifficultyUI();startGameAfterLogin();}
+function startGameAfterLogin(){showScreen('gameScreen');startNewGame();checkDailyBonus();}
+function checkDailyBonus(){const today=new Date().toDateString();const last=safeRead('ms_daily_date','');if(last!==today){clearInterval(state.timerId);state.dailyPending=true;document.getElementById('dailyModal').classList.add('open');}else{state.dailyPending=false;}}
+function claimDailyBonus(){if(!state.dailyPending)return;state.score+=50;safeWrite('ms_daily_date',new Date().toDateString());state.dailyPending=false;document.getElementById('dailyModal').classList.remove('open');checkLevelUp();checkNewBestInGame();updateStats();showToast('+50 Daily Bonus! 🎁');playRightSound();setPausedUI(false);if(document.getElementById('gameScreen').classList.contains('active')&&!state.isLockedRound&&state.lives>0)startTimer();}
+function setPausedUI(p){state.isPaused=p;document.getElementById('pauseOverlay').classList.toggle('open',p);document.getElementById('pauseBtn').textContent=p?'▶️':'⏸️';document.querySelectorAll('.opt-btn').forEach(b=>{if(!b.dataset.hintDisabled)b.disabled=p;});document.getElementById('hintBtn').disabled=p||state.hints<=0;}
+function togglePause(){if(!document.getElementById('gameScreen').classList.contains('active')||state.isLockedRound||state.lives<=0||state.dailyPending)return;if(!state.isPaused){clearInterval(state.timerId);setPausedUI(true);}else{setPausedUI(false);startTimer();}}
+function selectDifficulty(d){if(d==='medium'&&state.maxUnlockedLevel<5){showToast('Level 5 unlocks Medium! 🔒');return;}if(d==='hard'&&state.maxUnlockedLevel<10){showToast('Level 10 unlocks Hard! 🔒');return;}if(state.difficulty===d)return;state.difficulty=d;document.querySelectorAll('.diff-btn').forEach(b=>b.classList.remove('active'));if(d==='easy')document.getElementById('btnEasy').classList.add('active');if(d==='medium')document.getElementById('btnMedium').classList.add('active');if(d==='hard')document.getElementById('btnHard').classList.add('active');showToast(`Switched to ${d.charAt(0).toUpperCase()+d.slice(1)}`);newQuestion();}
+function startNewGame(){clearInterval(state.timerId);state.score=0;state.lives=3;state.level=1;state.streak=0;state.hints=3;state.bestCelebratedThisRun=false;setPausedUI(false);updateDifficultyUI();updateStats();newQuestion();}
+function restartGame(){closeSettings();showScreen('gameScreen');startNewGame();}
+function updateDifficultyUI(){
+  const medBtn=document.getElementById('btnMedium');
+  const hardBtn=document.getElementById('btnHard');
+  const medUnlocked=state.maxUnlockedLevel>=5;
+  const hardUnlocked=state.maxUnlockedLevel>=10;
+  medBtn.textContent=medUnlocked?'Med':'Med 🔒';
+  hardBtn.textContent=hardUnlocked?'Hard':'Hard 🔒';
+  medBtn.classList.toggle('locked',!medUnlocked);
+  hardBtn.classList.toggle('locked',!hardUnlocked);
+}
+function updateStats(){document.getElementById('scoreVal').textContent=state.score;document.getElementById('livesVal').textContent='❤️'.repeat(Math.max(0,state.lives));document.getElementById('levelVal').textContent=state.level;document.getElementById('streakVal').textContent=state.streak;document.getElementById('bestVal').textContent=Math.max(state.bestScore,state.score);document.getElementById('hintCount').textContent=state.hints;document.getElementById('hintBtn').disabled=state.isPaused||state.hints<=0;document.getElementById('streakBox').classList.toggle('on-fire',state.streak>=3);document.getElementById('doubleBadge').classList.toggle('visible',state.streak>=3);}
+function checkNewBestInGame(){if(!state.bestCelebratedThisRun&&state.bestScore>0&&state.score>state.bestScore){state.bestCelebratedThisRun=true;showToast('🏆 New Best Score!');}}
+function generateQuestion(){const diff=state.difficulty;let max=diff==='easy'?20:diff==='medium'?50:100;let a=Math.floor(Math.random()*max)+2;let b=Math.floor(Math.random()*10)+2;let op=['+','-','×','÷'][Math.floor(Math.random()*4)];if(op==='-'){if(a<b)[a,b]=[b,a];}if(op==='×'){a=Math.floor(Math.random()*9)+2;b=Math.floor(Math.random()*9)+2;}if(op==='÷'){b=Math.floor(Math.random()*9)+2;let m=Math.floor(Math.random()*9)+2;a=b*m;}let ans=op==='+'?a+b:op==='-'?a-b:op==='×'?a*b:a/b;return{text:`${a} ${op} ${b} = ?`,answer:ans};}
+function makeOptions(answer){let opts=new Set([answer]);let g=0;while(opts.size<4&&g<120){g++;let f=answer+Math.floor(Math.random()*21)-10;if(f!==answer&&f>=0)opts.add(f);}let step=1;while(opts.size<4){let cands=[answer+step,answer-step,answer+step*2,answer-step*2];for(const c of cands){if(opts.size>=4)break;if(c>=0&&c!==answer)opts.add(c);}step++;}return [...opts].sort(()=>Math.random()-.5);}
+function newQuestion(){state.isLockedRound=false;setPausedUI(false);state.totalSeconds=getDifficultyTime(state.difficulty);state.secondsLeft=state.totalSeconds;const q=generateQuestion();state.currentAnswer=q.answer;document.getElementById('questionText').textContent=q.text;document.getElementById('hintMsg').textContent='';const card=document.getElementById('questionCard');card.classList.remove('shake-anim','correct-anim');const arr=makeOptions(q.answer);const grid=document.getElementById('optionsGrid');grid.innerHTML='';arr.forEach(v=>{const b=document.createElement('button');b.className='opt-btn';b.textContent=v;b.onclick=()=>checkAnswer(v,b);grid.appendChild(b);});updateStats();if(!state.dailyPending)startTimer();}
+function startTimer(){clearInterval(state.timerId);if(state.dailyPending||state.isPaused||state.isLockedRound||state.lives<=0)return;updateTimerUI();state.timerId=setInterval(()=>{state.secondsLeft--;updateTimerUI();if(state.secondsLeft<=0){clearInterval(state.timerId);handleTimeout();}},1000);}
+function updateTimerUI(){const p=Math.max(0,(state.secondsLeft/state.totalSeconds)*100);const bar=document.getElementById('timerBar');bar.style.width=p+'%';bar.style.background=state.secondsLeft<=4?'#ef4444':'#f59e0b';document.getElementById('timerSecText').textContent=Math.max(0,state.secondsLeft)+'s';}
+function handleTimeout(){if(state.isLockedRound)return;state.isLockedRound=true;state.streak=0;state.lives=Math.max(0,state.lives-1);updateStats();playWrongSound();vibrateDevice(250);document.querySelectorAll('.opt-btn').forEach(b=>{if(Number(b.textContent)===state.currentAnswer)b.classList.add('correct');});showToast(`Time Up! Ans: ${state.currentAnswer}`);setTimeout(()=>{if(state.lives<=0){endGame();}else{newQuestion();}},600);}
+function checkAnswer(val,btn){if(state.isLockedRound||state.isPaused)return;state.isLockedRound=true;clearInterval(state.timerId);const card=document.getElementById('questionCard');if(val===state.currentAnswer){const base=state.streak>=3?20:10;const bonus=state.secondsLeft>=5?5:0;const pts=base+bonus;state.score+=pts;state.streak++;playRightSound();card.classList.add('correct-anim');btn.classList.add('correct');checkNewBestInGame();showToast(bonus>0?`+${pts} (⚡ +${bonus} Speed!)`:(state.streak>=3?`+${pts} 🔥 DOUBLE!`:`+${pts} Correct!`));setTimeout(()=>{checkLevelUp();updateStats();newQuestion();},420);}else{state.streak=0;playWrongSound();vibrateDevice(250);card.classList.add('shake-anim');btn.classList.add('wrong');document.querySelectorAll('.opt-btn').forEach(b=>{if(Number(b.textContent)===state.currentAnswer)b.classList.add('correct');});showToast(`Wrong! Ans: ${state.currentAnswer}`);setTimeout(()=>{loseLife();},650);}updateStats();}
+function loseLife(){state.lives=Math.max(0,state.lives-1);updateStats();if(state.lives<=0){endGame();}else{newQuestion();}}
+function checkLevelUp(){const nl=Math.floor(state.score/50)+1;if(nl>state.level){const oldLevel=state.level;state.level=nl;if(nl>state.maxUnlockedLevel){state.maxUnlockedLevel=nl;saveLevelForUser(state.user,nl);}if(state.hints<3)state.hints++;updateDifficultyUI();const pop=document.getElementById('levelUpPopup');pop.textContent=`🎉 Level ${nl} Unlocked!`;pop.classList.remove('show');void pop.offsetWidth;pop.classList.add('show');playRightSound();if(oldLevel<5&&nl>=5)showToast('Medium Unlocked! 🔓');if(oldLevel<10&&nl>=10)showToast('Hard Unlocked! 🔓');}}
+async function endGame(){clearInterval(state.timerId);setPausedUI(false);if(state.score>state.bestScore){state.bestScore=state.score;saveBestForUser(state.user,state.bestScore);}if(state.user.uid&&window.firebaseBridge&&window.firebaseBridge.isConfigured){try{const s=await window.firebaseBridge.saveCloudScore(state.user.uid,state.user.name,state.bestScore,state.maxUnlockedLevel,state.user.photo);if(s>state.bestScore){state.bestScore=s;saveBestForUser(state.user,state.bestScore);}}catch(_){}}document.getElementById('goFinalScore').textContent=state.score;document.getElementById('goBestScore').textContent=state.bestScore;renderLeaderboard();showScreen('gameOverScreen');}
+function playAgainFromGameOver(){showScreen('gameScreen');startNewGame();}
+function goHomeFromGameOver(){showScreen('authScreen');}
+function useHint(){if(state.isLockedRound||state.isPaused)return;if(state.hints<=0){showToast('No hints left!');return;}const wrong=[...document.querySelectorAll('.opt-btn')].filter(b=>Number(b.textContent)!==state.currentAnswer&&!b.disabled);if(wrong.length===0){showToast('No more wrong options!');return;}state.hints--;wrong[0].style.opacity='0.25';wrong[0].disabled=true;wrong[0].dataset.hintDisabled='1';document.getElementById('hintMsg').textContent='💡 One wrong option removed!';updateStats();}
+function shareOnWhatsApp(){const t=`I scored ${state.score} points in MindSprint! Can you beat me? 🔥`;window.open(`https://wa.me/?text=${encodeURIComponent(t)}`,'_blank');}
+function openSettings(){state.wasPlayingBeforeSettings=document.getElementById('gameScreen').classList.contains('active')&&!state.isLockedRound&&!state.isPaused&&!state.dailyPending;clearInterval(state.timerId);document.getElementById('soundToggleBtn').textContent=state.soundOn?'ON':'OFF';document.getElementById('vibToggleBtn').textContent=state.vibOn?'ON':'OFF';renderLeaderboard();document.getElementById('settingsModal').classList.add('open');}
+function closeSettings(){document.getElementById('settingsModal').classList.remove('open');if(state.wasPlayingBeforeSettings&&document.getElementById('gameScreen').classList.contains('active')&&!state.isPaused&&!state.dailyPending){state.wasPlayingBeforeSettings=false;startTimer();}}
+function toggleSound(){state.soundOn=!state.soundOn;safeWrite('ms_sound',state.soundOn?'on':'off');document.getElementById('soundToggleBtn').textContent=state.soundOn?'ON':'OFF';showToast(state.soundOn?'Sound ON 🔊':'Sound OFF 🔇');if(state.soundOn)playRightSound();}
+function toggleVibration(){state.vibOn=!state.vibOn;safeWrite('ms_vib',state.vibOn?'on':'off');document.getElementById('vibToggleBtn').textContent=state.vibOn?'ON':'OFF';showToast(state.vibOn?'Vibration ON':'Vibration OFF');}
+async function switchAccount(){closeSettings();clearInterval(state.timerId);if(window.AndroidLogin&&window.AndroidLogin.signOut)window.AndroidLogin.signOut();if(window.firebaseBridge)try{await window.firebaseBridge.logout();}catch(_){}try{localStorage.removeItem('ms_profile');}catch(_){}state.user={uid:'',name:'Guest',type:'Guest',photo:''};state.bestScore=loadBestForUser(state.user);state.maxUnlockedLevel=loadLevelForUser(state.user);renderProfileUI();updateStats();updateDifficultyUI();showScreen('authScreen');}
+function openPrivacy(){document.getElementById('privacyModal').classList.add('open');}
+function closePrivacy(){document.getElementById('privacyModal').classList.remove('open');}
+async function renderLeaderboard(){const c=document.getElementById('leaderboardList');const rankBox=document.getElementById('yourRankBox');let data=null;if(window.firebaseBridge&&window.firebaseBridge.isConfigured){try{data=await window.firebaseBridge.fetchCloudLeaderboard();}catch(_){}}let isLocal=false;if(!data||data.length===0){const myScore=Math.max(state.bestScore,state.score);if(myScore>0){data=[{name:state.user.name,score:myScore,uid:state.user.uid,photo:state.user.photo}];isLocal=true;}else{data=[];}}
+c.textContent='';rankBox.style.display='none';
+if(data.length===0){const d=document.createElement('div');d.className='leader-item';d.textContent='No scores yet. Be the first!';c.appendChild(d);return;}
+const myUid=state.user.uid;const myName=state.user.name;
+let myIndex=-1;
+data.forEach((p,i)=>{if((myUid&&p.uid===myUid)||(!myUid&&p.name===myName))myIndex=i;});
+data.forEach((p,i)=>{const r=document.createElement('div');r.className='leader-item';const isMe=(myUid&&p.uid===myUid)||(!myUid&&p.name===myName);if(isMe)r.classList.add('you');const left=document.createElement('div');left.className='leader-left';const medals=['🥇','🥈','🥉'];const rankEl=document.createElement('span');rankEl.textContent=medals[i]||((i+1)+'.');const av=document.createElement('span');av.className='avatar-circle';av.style.width='26px';av.style.height='26px';const tmpUser={name:p.name||'Player',photo:p.photo||''};setAvatar(av,tmpUser);const nm=document.createElement('span');nm.textContent=(p.name||'Player')+(isMe?' (You)':'');left.appendChild(rankEl);left.appendChild(av);left.appendChild(nm);const rt=document.createElement('strong');rt.textContent=String(Number(p.score||0));r.appendChild(left);r.appendChild(rt);c.appendChild(r);});
+if(isLocal){rankBox.textContent='📱 Offline / Local Score';rankBox.style.display='block';}
+else if(myIndex>=0){rankBox.textContent=`⭐ Your Rank: #${myIndex+1} — ${data[myIndex].score} pts`;rankBox.style.display='block';}
+else if(myUid){rankBox.textContent=`⭐ Your Best: ${Math.max(state.bestScore,state.score)} pts`;rankBox.style.display='block';}}
+document.addEventListener('DOMContentLoaded',()=>{renderProfileUI();updateDifficultyUI();document.getElementById('bestVal').textContent=state.bestScore;runLoading();});
+</script>
+</body>
+</html>
