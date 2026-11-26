@@ -26,4 +26,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: mindsprint-aab
-          path: app/platforms/android/app/build/outputs/bundle/release/*.aab
+          path: app/**/*.aab
