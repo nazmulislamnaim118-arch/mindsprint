@@ -34,7 +34,7 @@ jobs:
           npm install -g cordova
           mkdir -p www
           cp index.html www/index.html
-          cordova create app com.mindsprint.app MindSprint || true
+          cordova create app com.ndev.mindsprint MindSprint || true
           cp config.xml app/config.xml
           cp -r www app/www
           cd app
@@ -50,6 +50,18 @@ jobs:
   </style>
 </resources>
 EOF
+
+          python3 - << 'PYEOF'
+import glob
+
+for path in glob.glob("platforms/android/**/AndroidManifest.xml", recursive=True):
+    with open(path, "r", encoding="utf-8") as f:
+        data = f.read()
+    data = data.replace('android:theme="@android:style/Theme.DeviceDefault.NoActionBar"', 'android:theme="@style/AppTheme"')
+    data = data.replace('android:theme="@android:style/Theme.NoTitleBar.Fullscreen"', 'android:theme="@style/AppTheme"')
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(data)
+PYEOF
 
           cordova build android --release --packageType=bundle -- \
             --keystore=../release-key.jks \
