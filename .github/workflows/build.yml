@@ -32,11 +32,9 @@ jobs:
       - name: Build Signed AAB
         run: |
           npm install -g cordova
-          mkdir -p www
-          cp index.html www/index.html
-          cordova create app com.ndev.mindsprint MindSprint || true
+          cordova create app com.ndev.mindsprint MindSprint
           cp config.xml app/config.xml
-          cp -r www app/www
+          cp index.html app/www/index.html
           cd app
           cordova platform add android
           mkdir -p platforms/android/app/src/main/res/values
