@@ -2,7 +2,7 @@ name: Build AAB
 
 on:
   push:
-    branches: [ "main" ] # Prayojon moto branch name thik kore nite paren
+    branches: [ "main" ]
   workflow_dispatch:
 
 jobs:
@@ -42,25 +42,14 @@ jobs:
 
           mkdir -p platforms/android/app/src/main/res/values
           cat << 'EOF' > platforms/android/app/src/main/res/values/styles.xml
-          <?xml version="1.0" encoding="utf-8"?>
-          <resources>
-            <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
-              <item name="windowNoTitle">true</item>
-              <item name="windowActionBar">false</item>
-            </style>
-          </resources>
-          EOF
-
-          python3 -c '
-          import glob
-          for path in glob.glob("platforms/android/**/AndroidManifest.xml", recursive=True):
-              with open(path, "r", encoding="utf-8") as f:
-                  data = f.read()
-              data = data.replace("android:theme=\"@android:style/Theme.DeviceDefault.NoActionBar\"", "android:theme=\"@style/AppTheme\"")
-              data = data.replace("android:theme=\"@android:style/Theme.NoTitleBar.Fullscreen\"", "android:theme=\"@style/AppTheme\"")
-              with open(path, "w", encoding="utf-8") as f:
-                  f.write(data)
-          '
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
+    <item name="windowNoTitle">true</item>
+    <item name="windowActionBar">false</item>
+  </style>
+</resources>
+EOF
 
           cordova build android --release --packageType=bundle -- \
             --keystore=../release-key.jks \
