@@ -84,7 +84,7 @@ body{background:var(--bg);color:var(--text);min-height:100vh;display:flex;justif
 <section id="loadingScreen" class="screen active"><div class="splash-center"><div class="logo-wrap"><div class="logo-inner"><svg width="56" height="56" viewBox="0 0 64 64" fill="none"><path d="M12 44V20L24 34L36 20V44" stroke="#38bdf8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 16L41 31H51L43 48" stroke="#facc15" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div><div class="game-title">MindSprint</div><p style="color:var(--muted);font-size:14px;">Sharpen Your Brain Speed</p><div class="progress-wrap"><div id="progressFill" class="progress-fill"></div></div><div id="progressText" class="progress-text">0%</div></div></section>
 <section id="authScreen" class="screen"><div class="splash-center" style="margin-top:26px;"><div class="logo-wrap"><div class="logo-inner"><svg width="56" height="56" viewBox="0 0 64 64" fill="none"><path d="M12 44V20L24 34L36 20V44" stroke="#38bdf8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 16L41 31H51L43 48" stroke="#facc15" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div><div class="game-title">MindSprint</div><p style="color:var(--muted);font-size:14px;">Calculate fast, unlock levels!</p></div><div class="auth-box"><button class="btn btn-google" onclick="loginWithGoogle()">Login with Google</button><button class="btn btn-guest" onclick="loginAsGuest()">Play as Guest</button></div><div style="text-align:center;"><button class="privacy-link" onclick="openPrivacy()">Privacy Policy</button></div></section>
 <section id="gameScreen" class="screen"><div><div class="top-bar"><div class="diff-row"><button id="btnEasy" class="diff-btn active" onclick="selectDifficulty('easy')">Easy</button><button id="btnMedium" class="diff-btn locked" onclick="selectDifficulty('medium')">Med 🔒</button><button id="btnHard" class="diff-btn locked" onclick="selectDifficulty('hard')">Hard 🔒</button></div><div style="display:flex;align-items:center;gap:6px;"><button class="profile-pill" onclick="openSettings()"><span id="topAvatar" class="avatar-circle">G</span><span id="topUserName">Guest</span></button><button id="pauseBtn" class="icon-btn" onclick="togglePause()">⏸️</button><button class="icon-btn" onclick="openSettings()">⚙️</button></div></div><div class="stats-row"><div class="stat-box">Score: <span id="scoreVal">0</span></div><div class="stat-box">Lives: <span id="livesVal">❤️❤️❤️</span></div><div class="stat-box">Level: <span id="levelVal">1</span></div></div><div class="streak-best-row"><div id="streakBox" class="highlight-box"><span>🔥 Streak: <strong id="streakVal">0</strong></span><span style="font-size:11px;color:var(--muted);">3 = 2x</span></div><div class="highlight-box"><span>🏆 Best:</span><strong id="bestVal" style="color:var(--primary);">0</strong></div></div><div class="timer-header"><span>Time Left</span><span id="timerSecText" class="timer-sec">12s</span></div><div class="timer-track"><div id="timerBar" class="timer-bar"></div></div><div id="questionCard" class="question-card"><div id="doubleBadge" class="double-badge">🔥 2X DOUBLE POINTS ACTIVE!</div><div id="questionText" class="question-text">28 ÷ 2 = ?</div><div id="hintMsg" class="hint-msg"></div><div id="pauseOverlay" class="pause-overlay"><div style="font-size:20px;font-weight:800;">⏸️ Game Paused</div><p style="font-size:12px;color:var(--muted);">Timer is paused safely.</p><button class="btn btn-guest" style="width:auto;padding:10px 20px;" onclick="togglePause()">▶ Resume</button></div></div><div id="optionsGrid" class="options-grid"></div></div><div class="bottom-actions"><button id="hintBtn" class="btn btn-hint" onclick="useHint()">💡 Hint (<span id="hintCount">3</span>)</button><button class="btn btn-restart" onclick="restartGame()">🔄 Restart</button></div></section>
-<section id="gameOverScreen" class="screen"><div class="gameover-card"><div style="font-size:42px;">🏁</div><h2 style="font-size:26px;font-weight:800;">Game Over!</h2><p style="color:var(--muted);font-size:13px;margin-top:4px;">Great game!</p><div class="go-score-grid"><div class="go-box"><span>Your Score</span><strong id="goFinalScore">0</strong></div><div class="go-box"><span>🏆 Best Score</span><strong id="goBestScore" style="color:var(--success);">0</strong></div></div><button class="btn btn-whatsapp" onclick="shareOnWhatsApp()">📲 Share Score on WhatsApp</button><button class="btn btn-guest" style="margin-bottom:10px;" onclick="playAgainFromGameOver()">▶️ Play Again</button><button class="btn btn-restart" onclick="goHomeFromGameOver()">🏠 Home</button></div></section>
+<section id="gameOverScreen" class="screen"><div class="gameover-card"><div style="font-size:42px;">🏁</div><h2 style="font-size:26px;font-weight:800;">Game Over!</h2><p style="color:var(--muted);font-size:13px;margin-top:4px;">Great game!</p><div class="go-score-grid"><div class="go-box"><span>Your Score</span><strong id="goFinalScore">0</strong></div><div class="go-box"><span>🏆 Best Score</span><strong id="goBestScore" style="color:var(--success);">0</strong></div></div><button id="reviveAdBtn" class="btn btn-hint" style="margin-bottom:10px;" onclick="showRewardedAd('revive')">🎬 Watch Ad (+1 Life)</button><button class="btn btn-whatsapp" onclick="shareOnWhatsApp()">📲 Share Score on WhatsApp</button><button class="btn btn-guest" style="margin-bottom:10px;" onclick="playAgainFromGameOver()">▶️ Play Again</button><button class="btn btn-restart" onclick="goHomeFromGameOver()">🏠 Home</button></div></section>
 </div>
 <div id="levelUpPopup" class="level-popup">🎉 Level 2 Unlocked!</div>
 <div id="settingsModal" class="modal-backdrop"><div class="modal-card"><div class="modal-header"><h3>⚙️ Settings</h3><button class="pill-toggle" onclick="closeSettings()">✕</button></div><div class="modal-row"><div style="display:flex;align-items:center;gap:10px;"><div id="modalAvatar" class="avatar-circle" style="width:34px;height:34px;font-size:15px;">G</div><div><div id="modalUserName" style="font-weight:700;">Guest</div><div id="modalUserSub" style="font-size:11px;color:var(--muted);">Guest Player</div></div></div><button class="pill-toggle" onclick="switchAccount()">Switch</button></div><div class="modal-row"><span>🔊 Sound</span><button id="soundToggleBtn" class="pill-toggle" onclick="toggleSound()">ON</button></div><div class="modal-row"><span>📳 Vibration</span><button id="vibToggleBtn" class="pill-toggle" onclick="toggleVibration()">ON</button></div><div class="modal-row"><span>📄 Legal</span><button class="pill-toggle" onclick="openPrivacy()">Privacy Policy</button></div><div style="margin-top:12px;font-size:13px;font-weight:700;">🏆 Leaderboard</div><div id="leaderboardList" class="leader-list"></div><div id="yourRankBox" class="your-rank" style="display:none"></div></div></div>
@@ -122,7 +122,7 @@ function isSafePhoto(u){if(typeof u!=='string'||!u.trim())return false;try{const
 function setAvatar(el,user){const l=String((user&&user.name)||'G').trim().charAt(0).toUpperCase()||'G';el.textContent='';if(user&&isSafePhoto(user.photo)){const img=document.createElement('img');img.src=user.photo;img.alt=l;img.referrerPolicy='no-referrer';img.onerror=()=>{el.textContent=l;};el.appendChild(img);}else{el.textContent=l;}}
 const parsedProfile=(()=>{try{const p=JSON.parse(safeRead('ms_profile','null'));if(p&&typeof p==='object')return{uid:typeof p.uid==='string'?p.uid:'',name:typeof p.name==='string'&&p.name.trim()?p.name.trim():'Guest',type:p.type==='Google'?'Google':'Guest',photo:typeof p.photo==='string'?p.photo:''};}catch(_){}return{uid:'',name:'Guest',type:'Guest',photo:''};})();
 function getDifficultyTime(d){if(d==='hard')return 8;if(d==='medium')return 10;return 12;}
-const state={user:parsedProfile,soundOn:safeRead('ms_sound','on')!=='off',vibOn:safeRead('ms_vib','on')!=='off',bestScore:loadBestForUser(parsedProfile),maxUnlockedLevel:loadLevelForUser(parsedProfile),difficulty:'easy',score:0,lives:3,level:1,streak:0,hints:3,currentAnswer:null,totalSeconds:12,secondsLeft:12,timerId:null,isLockedRound:false,isPaused:false,bestCelebratedThisRun:false,dailyPending:false,wasPlayingBeforeSettings:false};
+const state={user:parsedProfile,soundOn:safeRead('ms_sound','on')!=='off',vibOn:safeRead('ms_vib','on')!=='off',bestScore:loadBestForUser(parsedProfile),maxUnlockedLevel:loadLevelForUser(parsedProfile),difficulty:'easy',score:0,lives:3,level:1,streak:0,hints:3,currentAnswer:null,totalSeconds:12,secondsLeft:12,timerId:null,isLockedRound:false,isPaused:false,bestCelebratedThisRun:false,dailyPending:false,wasPlayingBeforeSettings:false,reviveUsedThisRun:false};
 let audioCtx=null;function getAudioCtx(){if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx;}
 let audioUnlocked=false;function unlockAudio(){if(audioUnlocked)return;try{const c=getAudioCtx();const o=c.createOscillator();const g=c.createGain();g.gain.value=.001;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.01);audioUnlocked=true;}catch(e){}}
 document.addEventListener('click',unlockAudio);document.addEventListener('touchstart',unlockAudio);
@@ -151,10 +151,10 @@ function loginAsGuest(){state.user={uid:'',name:'Guest',type:'Guest',photo:''};s
 function startGameAfterLogin(){showScreen('gameScreen');startNewGame();checkDailyBonus();}
 function checkDailyBonus(){const today=new Date().toDateString();const last=safeRead('ms_daily_date','');if(last!==today){clearInterval(state.timerId);state.dailyPending=true;document.getElementById('dailyModal').classList.add('open');}else{state.dailyPending=false;}}
 function claimDailyBonus(){if(!state.dailyPending)return;state.score+=50;safeWrite('ms_daily_date',new Date().toDateString());state.dailyPending=false;document.getElementById('dailyModal').classList.remove('open');checkLevelUp();checkNewBestInGame();updateStats();showToast('+50 Daily Bonus! 🎁');playRightSound();setPausedUI(false);if(document.getElementById('gameScreen').classList.contains('active')&&!state.isLockedRound&&state.lives>0)startTimer();}
-function setPausedUI(p){state.isPaused=p;document.getElementById('pauseOverlay').classList.toggle('open',p);document.getElementById('pauseBtn').textContent=p?'▶️':'⏸️';document.querySelectorAll('.opt-btn').forEach(b=>{if(!b.dataset.hintDisabled)b.disabled=p;});document.getElementById('hintBtn').disabled=p||state.hints<=0;}
+function setPausedUI(p){state.isPaused=p;document.getElementById('pauseOverlay').classList.toggle('open',p);document.getElementById('pauseBtn').textContent=p?'▶️':'⏸️';document.querySelectorAll('.opt-btn').forEach(b=>{if(!b.dataset.hintDisabled)b.disabled=p;});document.getElementById('hintBtn').disabled=p;}
 function togglePause(){if(!document.getElementById('gameScreen').classList.contains('active')||state.isLockedRound||state.lives<=0||state.dailyPending)return;if(!state.isPaused){clearInterval(state.timerId);setPausedUI(true);}else{setPausedUI(false);startTimer();}}
 function selectDifficulty(d){if(d==='medium'&&state.maxUnlockedLevel<5){showToast('Level 5 unlocks Medium! 🔒');return;}if(d==='hard'&&state.maxUnlockedLevel<10){showToast('Level 10 unlocks Hard! 🔒');return;}if(state.difficulty===d)return;state.difficulty=d;document.querySelectorAll('.diff-btn').forEach(b=>b.classList.remove('active'));if(d==='easy')document.getElementById('btnEasy').classList.add('active');if(d==='medium')document.getElementById('btnMedium').classList.add('active');if(d==='hard')document.getElementById('btnHard').classList.add('active');showToast(`Switched to ${d.charAt(0).toUpperCase()+d.slice(1)}`);newQuestion();}
-function startNewGame(){clearInterval(state.timerId);state.score=0;state.lives=3;state.level=1;state.streak=0;state.hints=3;state.bestCelebratedThisRun=false;setPausedUI(false);updateDifficultyUI();updateStats();newQuestion();}
+function startNewGame(){clearInterval(state.timerId);state.score=0;state.lives=3;state.level=1;state.streak=0;state.hints=3;state.bestCelebratedThisRun=false;state.reviveUsedThisRun=false;setPausedUI(false);updateDifficultyUI();updateStats();newQuestion();}
 function restartGame(){closeSettings();showScreen('gameScreen');startNewGame();}
 function updateDifficultyUI(){
   const medBtn=document.getElementById('btnMedium');
@@ -166,7 +166,7 @@ function updateDifficultyUI(){
   medBtn.classList.toggle('locked',!medUnlocked);
   hardBtn.classList.toggle('locked',!hardUnlocked);
 }
-function updateStats(){document.getElementById('scoreVal').textContent=state.score;document.getElementById('livesVal').textContent='❤️'.repeat(Math.max(0,state.lives));document.getElementById('levelVal').textContent=state.level;document.getElementById('streakVal').textContent=state.streak;document.getElementById('bestVal').textContent=Math.max(state.bestScore,state.score);document.getElementById('hintCount').textContent=state.hints;document.getElementById('hintBtn').disabled=state.isPaused||state.hints<=0;document.getElementById('streakBox').classList.toggle('on-fire',state.streak>=3);document.getElementById('doubleBadge').classList.toggle('visible',state.streak>=3);}
+function updateStats(){document.getElementById('scoreVal').textContent=state.score;document.getElementById('livesVal').textContent='❤️'.repeat(Math.max(0,state.lives));document.getElementById('levelVal').textContent=state.level;document.getElementById('streakVal').textContent=state.streak;document.getElementById('bestVal').textContent=Math.max(state.bestScore,state.score);document.getElementById('hintCount').textContent=state.hints;document.getElementById('hintBtn').disabled=state.isPaused;document.getElementById('streakBox').classList.toggle('on-fire',state.streak>=3);document.getElementById('doubleBadge').classList.toggle('visible',state.streak>=3);}
 function checkNewBestInGame(){if(!state.bestCelebratedThisRun&&state.bestScore>0&&state.score>state.bestScore){state.bestCelebratedThisRun=true;showToast('🏆 New Best Score!');}}
 function generateQuestion(){const diff=state.difficulty;let max=diff==='easy'?20:diff==='medium'?50:100;let a=Math.floor(Math.random()*max)+2;let b=Math.floor(Math.random()*10)+2;let op=['+','-','×','÷'][Math.floor(Math.random()*4)];if(op==='-'){if(a<b)[a,b]=[b,a];}if(op==='×'){a=Math.floor(Math.random()*9)+2;b=Math.floor(Math.random()*9)+2;}if(op==='÷'){b=Math.floor(Math.random()*9)+2;let m=Math.floor(Math.random()*9)+2;a=b*m;}let ans=op==='+'?a+b:op==='-'?a-b:op==='×'?a*b:a/b;return{text:`${a} ${op} ${b} = ?`,answer:ans};}
 function makeOptions(answer){let opts=new Set([answer]);let g=0;while(opts.size<4&&g<120){g++;let f=answer+Math.floor(Math.random()*21)-10;if(f!==answer&&f>=0)opts.add(f);}let step=1;while(opts.size<4){let cands=[answer+step,answer-step,answer+step*2,answer-step*2];for(const c of cands){if(opts.size>=4)break;if(c>=0&&c!==answer)opts.add(c);}step++;}return [...opts].sort(()=>Math.random()-.5);}
@@ -177,10 +177,66 @@ function handleTimeout(){if(state.isLockedRound)return;state.isLockedRound=true;
 function checkAnswer(val,btn){if(state.isLockedRound||state.isPaused)return;state.isLockedRound=true;clearInterval(state.timerId);const card=document.getElementById('questionCard');if(val===state.currentAnswer){const base=state.streak>=3?20:10;const bonus=state.secondsLeft>=5?5:0;const pts=base+bonus;state.score+=pts;state.streak++;playRightSound();card.classList.add('correct-anim');btn.classList.add('correct');checkNewBestInGame();showToast(bonus>0?`+${pts} (⚡ +${bonus} Speed!)`:(state.streak>=3?`+${pts} 🔥 DOUBLE!`:`+${pts} Correct!`));setTimeout(()=>{checkLevelUp();updateStats();newQuestion();},420);}else{state.streak=0;playWrongSound();vibrateDevice(250);card.classList.add('shake-anim');btn.classList.add('wrong');document.querySelectorAll('.opt-btn').forEach(b=>{if(Number(b.textContent)===state.currentAnswer)b.classList.add('correct');});showToast(`Wrong! Ans: ${state.currentAnswer}`);setTimeout(()=>{loseLife();},650);}updateStats();}
 function loseLife(){state.lives=Math.max(0,state.lives-1);updateStats();if(state.lives<=0){endGame();}else{newQuestion();}}
 function checkLevelUp(){const nl=Math.floor(state.score/50)+1;if(nl>state.level){const oldLevel=state.level;state.level=nl;if(nl>state.maxUnlockedLevel){state.maxUnlockedLevel=nl;saveLevelForUser(state.user,nl);}if(state.hints<3)state.hints++;updateDifficultyUI();const pop=document.getElementById('levelUpPopup');pop.textContent=`🎉 Level ${nl} Unlocked!`;pop.classList.remove('show');void pop.offsetWidth;pop.classList.add('show');playRightSound();if(oldLevel<5&&nl>=5)showToast('Medium Unlocked! 🔓');if(oldLevel<10&&nl>=10)showToast('Hard Unlocked! 🔓');}}
-async function endGame(){clearInterval(state.timerId);setPausedUI(false);if(state.score>state.bestScore){state.bestScore=state.score;saveBestForUser(state.user,state.bestScore);}if(state.user.uid&&window.firebaseBridge&&window.firebaseBridge.isConfigured){try{const s=await window.firebaseBridge.saveCloudScore(state.user.uid,state.user.name,state.bestScore,state.maxUnlockedLevel,state.user.photo);if(s>state.bestScore){state.bestScore=s;saveBestForUser(state.user,state.bestScore);}}catch(_){}}document.getElementById('goFinalScore').textContent=state.score;document.getElementById('goBestScore').textContent=state.bestScore;renderLeaderboard();showScreen('gameOverScreen');}
-function playAgainFromGameOver(){showScreen('gameScreen');startNewGame();}
+async function endGame(){clearInterval(state.timerId);setPausedUI(false);if(state.score>state.bestScore){state.bestScore=state.score;saveBestForUser(state.user,state.bestScore);}if(state.user.uid&&window.firebaseBridge&&window.firebaseBridge.isConfigured){try{const s=await window.firebaseBridge.saveCloudScore(state.user.uid,state.user.name,state.bestScore,state.maxUnlockedLevel,state.user.photo);if(s>state.bestScore){state.bestScore=s;saveBestForUser(state.user,state.bestScore);}}catch(_){}}document.getElementById('goFinalScore').textContent=state.score;document.getElementById('goBestScore').textContent=state.bestScore;const reviveBtn=document.getElementById('reviveAdBtn');if(reviveBtn)reviveBtn.style.display=state.reviveUsedThisRun?'none':'flex';renderLeaderboard();showScreen('gameOverScreen');}
+
+// --- AdMob Bridge Functions ---
+let pendingRewardType=null;
+let gamesPlayedCount=0;
+function showRewardedAd(type){
+  if(type==='revive'&&state.reviveUsedThisRun){showToast('Revive already used this run!');return;}
+  pendingRewardType=type;
+  if(window.AndroidAds&&typeof window.AndroidAds.showRewarded==='function'){
+    window.AndroidAds.showRewarded();
+  }else{
+    showToast('Ad bridge not ready (Android App required)');
+  }
+}
+function showInterstitialAd(){
+  if(window.AndroidAds&&typeof window.AndroidAds.showInterstitial==='function'){
+    window.AndroidAds.showInterstitial();
+  }
+}
+function onAdRewardEarned(){
+  if(pendingRewardType==='hint'){
+    state.hints+=2;
+    updateStats();
+    playRightSound();
+    showToast('🎁 +2 Hints Unlocked!');
+  }else if(pendingRewardType==='revive'){
+    state.reviveUsedThisRun=true;
+    state.lives=1;
+    state.isLockedRound=false;
+    showScreen('gameScreen');
+    newQuestion();
+    playRightSound();
+    showToast('❤️ Revived! +1 Life');
+  }
+  pendingRewardType=null;
+}
+function onAdFailedOrClosed(){
+  pendingRewardType=null;
+  showToast('Ad not completed');
+}
+
+function playAgainFromGameOver(){
+  gamesPlayedCount++;
+  if(gamesPlayedCount%3===0)showInterstitialAd();
+  showScreen('gameScreen');
+  startNewGame();
+}
 function goHomeFromGameOver(){showScreen('authScreen');}
-function useHint(){if(state.isLockedRound||state.isPaused)return;if(state.hints<=0){showToast('No hints left!');return;}const wrong=[...document.querySelectorAll('.opt-btn')].filter(b=>Number(b.textContent)!==state.currentAnswer&&!b.disabled);if(wrong.length===0){showToast('No more wrong options!');return;}state.hints--;wrong[0].style.opacity='0.25';wrong[0].disabled=true;wrong[0].dataset.hintDisabled='1';document.getElementById('hintMsg').textContent='💡 One wrong option removed!';updateStats();}
+function useHint(){
+  if(state.isLockedRound||state.isPaused)return;
+  if(state.hints<=0){showRewardedAd('hint');return;}
+  const wrong=[...document.querySelectorAll('.opt-btn')].filter(b=>Number(b.textContent)!==state.currentAnswer&&!b.disabled);
+  if(wrong.length===0){showToast('No more wrong options!');return;}
+  state.hints--;
+  wrong[0].style.opacity='0.25';
+  wrong[0].disabled=true;
+  wrong[0].dataset.hintDisabled='1';
+  document.getElementById('hintMsg').textContent='💡 One wrong option removed!';
+  updateStats();
+}
 function shareOnWhatsApp(){const t=`I scored ${state.score} points in MindSprint! Can you beat me? 🔥`;window.open(`https://wa.me/?text=${encodeURIComponent(t)}`,'_blank');}
 function openSettings(){state.wasPlayingBeforeSettings=document.getElementById('gameScreen').classList.contains('active')&&!state.isLockedRound&&!state.isPaused&&!state.dailyPending;clearInterval(state.timerId);document.getElementById('soundToggleBtn').textContent=state.soundOn?'ON':'OFF';document.getElementById('vibToggleBtn').textContent=state.vibOn?'ON':'OFF';renderLeaderboard();document.getElementById('settingsModal').classList.add('open');}
 function closeSettings(){document.getElementById('settingsModal').classList.remove('open');if(state.wasPlayingBeforeSettings&&document.getElementById('gameScreen').classList.contains('active')&&!state.isPaused&&!state.dailyPending){state.wasPlayingBeforeSettings=false;startTimer();}}
@@ -202,4 +258,4 @@ else if(myUid){rankBox.textContent=`⭐ Your Best: ${Math.max(state.bestScore,st
 document.addEventListener('DOMContentLoaded',()=>{renderProfileUI();updateDifficultyUI();document.getElementById('bestVal').textContent=state.bestScore;runLoading();});
 </script>
 </body>
-</html>
+  </html>
